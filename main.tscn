@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cw1fcjsrey84j"]
 
 [ext_resource type="PackedScene" uid="uid://gae5rbkjmvd7" path="res://road.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ygx63skodce1" path="res://car.tscn" id="2_0xm2m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jsigo"]
 
@@ -10,6 +11,13 @@ sky_material = SubResource("ProceduralSkyMaterial_jsigo")
 [sub_resource type="Environment" id="Environment_04fkm"]
 background_mode = 2
 sky = SubResource("Sky_2uk1f")
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.28609952, 0.4022554, 0.51145965, 1)
+fog_light_energy = 0.33
+fog_density = 1.0
+fog_depth_curve = 1.1892073
+fog_depth_begin = 20.0
 
 [node name="main" type="Node3D" unique_id=903991174]
 
@@ -17,3 +25,13 @@ sky = SubResource("Sky_2uk1f")
 environment = SubResource("Environment_04fkm")
 
 [node name="road_segment" parent="." unique_id=1703300215 instance=ExtResource("1_ig7tw")]
+
+[node name="car" parent="." unique_id=306564029 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -48.028202, -0.02428484, 0.023425937)
+
+[node name="carPosition" type="Marker3D" parent="." unique_id=1831137813]
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1588885512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.921116, 0, 4.9101424)
+area_range = 126.992
+area_attenuation = 1.9

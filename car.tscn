@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ygx63skodce1"]
+
+[ext_resource type="PackedScene" uid="uid://d3rba7g3na1c5" path="res://car/cool_car_for_golden-models.glb" id="1_7822p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
+size = Vector3(2, 1.4, 4)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=306564029]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1902389734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6539149, 0.89461935)
+shape = SubResource("BoxShape3D_04fkm")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1599506697 instance=ExtResource("1_7822p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=456748086]
+transform = Transform3D(-0.997809, 0.01799814, -0.06366512, 0, 0.96228635, 0.2720385, 0.06616027, 0.27144244, -0.96017796, 0.17263982, 2.3471124, -0.6626959)
+current = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1856827633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5380803e-07, 3.566631, 5.806451)
+light_energy = 5.911
+
+[editable path="Sketchfab_Scene"]

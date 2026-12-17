@@ -17,6 +17,7 @@ size = Vector3(500, 1, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_04fkm"]
 size = Vector3(10, 1, 500)
+subdivide_depth = 104
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2uk1f"]
 albedo_texture = ExtResource("1_x0d2t")
@@ -26,9 +27,6 @@ uv1_triplanar = true
 proximity_fade_enabled = true
 
 [node name="road_segment" type="StaticBody3D" unique_id=1703300215]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1431984115]
-transform = Transform3D(-0.04621276, -0.5739247, 0.8176031, 0, 0.8184775, 0.5745385, -0.99893165, 0.02655101, -0.037824105, 174.45436, 88.41505, -8.320143)
 
 [node name="AuxScene" parent="." unique_id=861529998 instance=ExtResource("1_3veuu")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.4478672, -27.668385, 109.69205)
