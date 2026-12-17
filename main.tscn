@@ -1,37 +1,51 @@
 [gd_scene format=3 uid="uid://cw1fcjsrey84j"]
 
+[ext_resource type="Script" uid="uid://d0kwodbqeooxb" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://gae5rbkjmvd7" path="res://road.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ygx63skodce1" path="res://car.tscn" id="2_0xm2m"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jsigo"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_twbfo"]
 
-[sub_resource type="Sky" id="Sky_2uk1f"]
-sky_material = SubResource("ProceduralSkyMaterial_jsigo")
+[sub_resource type="Sky" id="Sky_bpeel"]
+sky_material = SubResource("ProceduralSkyMaterial_twbfo")
 
-[sub_resource type="Environment" id="Environment_04fkm"]
+[sub_resource type="Environment" id="Environment_3veuu"]
 background_mode = 2
-sky = SubResource("Sky_2uk1f")
+sky = SubResource("Sky_bpeel")
+ambient_light_source = 3
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.28609952, 0.4022554, 0.51145965, 1)
-fog_light_energy = 0.33
+fog_light_color = Color(0.2234805, 0.44346282, 0.4773795, 1)
+fog_light_energy = 0.51
+fog_sun_scatter = 0.06
 fog_density = 1.0
-fog_depth_curve = 1.1892073
-fog_depth_begin = 20.0
+fog_aerial_perspective = 0.567
+fog_depth_curve = 6.062865
+fog_depth_begin = 463.6
+fog_depth_end = 463.6
+volumetric_fog_density = 0.0
 
 [node name="main" type="Node3D" unique_id=903991174]
+script = ExtResource("1_h2yge")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=629842424]
-environment = SubResource("Environment_04fkm")
+[node name="road1" parent="." unique_id=1703300215 instance=ExtResource("1_ig7tw")]
 
-[node name="road_segment" parent="." unique_id=1703300215 instance=ExtResource("1_ig7tw")]
+[node name="road2" parent="." unique_id=2144259754 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 499.38556, 0, 0)
 
 [node name="car" parent="." unique_id=306564029 instance=ExtResource("2_0xm2m")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -48.028202, -0.02428484, 0.023425937)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -48.028202, 2.483901, 0.023425937)
 
 [node name="carPosition" type="Marker3D" parent="." unique_id=1831137813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.66259, 0.12799, 0)
 
-[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1588885512]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.921116, 0, 4.9101424)
-area_range = 126.992
-area_attenuation = 1.9
+[node name="speed" type="Label" parent="." unique_id=1247186320]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 168.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 30
+text = "Speed : 0"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566390674]
+environment = SubResource("Environment_3veuu")
