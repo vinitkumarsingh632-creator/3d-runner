@@ -16,13 +16,14 @@ func _process(delta: float) -> void:
 	if(not is_on_floor()):
 		velocity += get_gravity()
 	if(Input.is_action_pressed("ui_up")):
-		$"../engine".pitch_scale = move_toward($"../engine".pitch_scale,2.5,0.1)
+		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 		velocity.x = move_toward(velocity.x,60,acc)
 	elif(Input.is_action_pressed("ui_down")):
 		velocity.x = move_toward(velocity.x,0,acc *2)
-		$"../engine".pitch_scale = move_toward($"../engine".pitch_scale,1.0,0.001)
+		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 	else:
 		velocity.x = move_toward(velocity.x, 0, 0.5)
+		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 	
 		
 	var steer: float = Input.get_axis("ui_left", "ui_right")
