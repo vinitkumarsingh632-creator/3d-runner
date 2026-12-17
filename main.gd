@@ -2,6 +2,7 @@ extends Node3D
 @onready var road = preload("res://road.tscn")
 @onready var previousRoad = $"road1"
 @onready var newRoad = $"road2"
+
 var status = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
