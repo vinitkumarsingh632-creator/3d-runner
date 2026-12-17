@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://cw1fcjsrey84j"]
 
+[ext_resource type="PackedScene" uid="uid://gae5rbkjmvd7" path="res://road.tscn" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jsigo"]
+
+[sub_resource type="Sky" id="Sky_2uk1f"]
+sky_material = SubResource("ProceduralSkyMaterial_jsigo")
+
+[sub_resource type="Environment" id="Environment_04fkm"]
+background_mode = 2
+sky = SubResource("Sky_2uk1f")
+
 [node name="main" type="Node3D" unique_id=903991174]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=629842424]
+environment = SubResource("Environment_04fkm")
+
+[node name="road_segment" parent="." unique_id=1703300215 instance=ExtResource("1_ig7tw")]

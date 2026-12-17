@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://gae5rbkjmvd7"]
 
+[ext_resource type="PackedScene" uid="uid://buspthlo5xvmk" path="res://Terrain/terrain.glb" id="1_3veuu"]
 [ext_resource type="Texture2D" uid="uid://dsyqnunx7ihig" path="res://Road007_1K-JPG_Color.jpg" id="1_x0d2t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3veuu"]
+render_priority = -1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpeel"]
+render_priority = -1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_twbfo"]
+render_priority = -1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
+size = Vector3(500, 1, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_04fkm"]
 size = Vector3(10, 1, 500)
@@ -12,19 +25,47 @@ uv1_offset = Vector3(0.5, 0, 0)
 uv1_triplanar = true
 proximity_fade_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
-size = Vector3(500, 1, 10)
-
 [node name="road_segment" type="StaticBody3D" unique_id=1703300215]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=947125032]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 173.38814, 0, -0.04703808)
-mesh = SubResource("BoxMesh_04fkm")
-surface_material_override/0 = SubResource("StandardMaterial3D_2uk1f")
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1431984115]
+transform = Transform3D(-0.04621276, -0.5739247, 0.8176031, 0, 0.8184775, 0.5745385, -0.99893165, 0.02655101, -0.037824105, 174.45436, 88.41505, -8.320143)
+
+[node name="AuxScene" parent="." unique_id=861529998 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.4478672, -27.668385, 109.69205)
+
+[node name="Water" parent="AuxScene/Terrain_Board" parent_id_path=PackedInt32Array(861529998, 189373708) index="2" unique_id=914068645]
+surface_material_override/0 = SubResource("StandardMaterial3D_3veuu")
+
+[node name="AuxScene2" parent="." unique_id=444582218 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 206.61194, -27.668385, 107.85689)
+
+[node name="Water" parent="AuxScene2/Terrain_Board" parent_id_path=PackedInt32Array(444582218, 189373708) index="2" unique_id=914068645]
+surface_material_override/0 = SubResource("StandardMaterial3D_bpeel")
+
+[node name="AuxScene3" parent="." unique_id=435568728 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 336.5699, -27.668385, 107.85689)
+
+[node name="AuxScene4" parent="." unique_id=1965720407 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.4478672, -35.668385, -113.50249)
+
+[node name="Water" parent="AuxScene4/Terrain_Board" parent_id_path=PackedInt32Array(1965720407, 189373708) index="2" unique_id=914068645]
+surface_material_override/0 = SubResource("StandardMaterial3D_twbfo")
+
+[node name="AuxScene5" parent="." unique_id=248044131 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 206.61194, -32.668385, -110.35896)
+
+[node name="AuxScene6" parent="." unique_id=2039007127 instance=ExtResource("1_3veuu")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 336.5699, -32.668385, -111.50249)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=446761855]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 173.64256, 0, 0)
 shape = SubResource("BoxShape3D_04fkm")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1431984115]
-transform = Transform3D(0.05300557, 0.77697057, -0.6273015, -0.0050752442, 0.6283861, 0.7778851, 0.99858135, -0.038048528, 0.037251282, 0, 1.836225, 0)
+[node name="road" type="MeshInstance3D" parent="." unique_id=947125032]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 173.38814, 0, -0.04703808)
+mesh = SubResource("BoxMesh_04fkm")
+surface_material_override/0 = SubResource("StandardMaterial3D_2uk1f")
+
+[editable path="AuxScene"]
+[editable path="AuxScene2"]
+[editable path="AuxScene4"]
