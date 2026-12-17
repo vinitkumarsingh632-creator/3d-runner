@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://gae5rbkjmvd7"]
+
+[ext_resource type="Texture2D" uid="uid://dsyqnunx7ihig" path="res://Road007_1K-JPG_Color.jpg" id="1_x0d2t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_04fkm"]
+size = Vector3(10, 1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2uk1f"]
+albedo_texture = ExtResource("1_x0d2t")
+uv1_scale = Vector3(0.35, 1, 1)
+uv1_offset = Vector3(0.5, 0, 0)
+uv1_triplanar = true
+proximity_fade_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
+size = Vector3(500, 1, 10)
+
+[node name="road_segment" type="StaticBody3D" unique_id=1703300215]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=947125032]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 173.38814, 0, -0.04703808)
+mesh = SubResource("BoxMesh_04fkm")
+surface_material_override/0 = SubResource("StandardMaterial3D_2uk1f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=446761855]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 173.64256, 0, 0)
+shape = SubResource("BoxShape3D_04fkm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1431984115]
+transform = Transform3D(0.05300557, 0.77697057, -0.6273015, -0.0050752442, 0.6283861, 0.7778851, 0.99858135, -0.038048528, 0.037251282, 0, 1.836225, 0)
