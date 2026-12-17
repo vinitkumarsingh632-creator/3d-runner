@@ -11,6 +11,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	if($car.position.x - previousRoad.position.x > 500):
 		status = true
 		previousRoad.queue_free()

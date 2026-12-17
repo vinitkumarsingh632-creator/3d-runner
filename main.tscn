@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d0kwodbqeooxb" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://gae5rbkjmvd7" path="res://road.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ygx63skodce1" path="res://car.tscn" id="2_0xm2m"]
+[ext_resource type="AudioStream" uid="uid://cj3ocn7ikgrk0" path="res://freesound_community-engine-47745.mp3" id="4_1bvp3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_twbfo"]
 
@@ -49,3 +50,8 @@ text = "Speed : 0"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1566390674]
 environment = SubResource("Environment_3veuu")
+
+[node name="engine" type="AudioStreamPlayer" parent="." unique_id=1978959332]
+stream = ExtResource("4_1bvp3")
+autoplay = true
+parameters/looping = true
