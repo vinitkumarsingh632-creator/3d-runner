@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://d382us68opouu" path="res://car/chevrolet-silverado-2500-ambulance/source/AmbulanceChevy.glb" id="1_xtgqx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
+size = Vector3(2.8, 2.8, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eria1"]
 size = Vector3(3, 3, 7.3)
 
 [node name="ambulance" type="CharacterBody3D" unique_id=1094750880]
@@ -15,3 +18,9 @@ transform = Transform3D(-0.032388568, 0, -0.99947536, 0, 1, 0, 0.99947536, 0, -0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1267141087]
 transform = Transform3D(-0.032388568, 0, -0.99947536, 0, 1, 0, 0.99947536, 0, -0.032388568, -0.697973, 4.020307, -0.2877962)
 shape = SubResource("BoxShape3D_04fkm")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1065342577]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=197075929]
+transform = Transform3D(-0.032388568, 0, -0.99947536, 0, 1, 0, 0.99947536, 0, -0.032388568, -0.697973, 4.020307, -0.2877962)
+shape = SubResource("BoxShape3D_eria1")

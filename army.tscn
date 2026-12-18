@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cse06kl0q3njv" path="res://army.gd" id="1_i3i8r"]
 [ext_resource type="PackedScene" uid="uid://d2mlhrb7op704" path="res://car/ural-4320-soviet-army-truck/source/URAL-4320 Army.glb" id="1_ui4cl"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_i3i8r"]
+size = Vector3(2.6, 3.6, 7.6)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
 size = Vector3(3, 4, 8)
 
@@ -13,5 +16,11 @@ script = ExtResource("1_i3i8r")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.4099054, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1933762912]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 4.355505, 0)
+shape = SubResource("BoxShape3D_i3i8r")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1985692700]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1748335234]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 4.355505, 0)
 shape = SubResource("BoxShape3D_04fkm")

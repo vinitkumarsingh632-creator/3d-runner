@@ -4,7 +4,7 @@ var acc = 1
 var turning_speed  = 2.5
 var side_speed: float = 10.0
 var engineSpeed = 1.0
-
+var status = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -15,10 +15,10 @@ func _process(delta: float) -> void:
 	
 	if(not is_on_floor()):
 		velocity += get_gravity()
-	if(Input.is_action_pressed("ui_up")):
+	if(Input.is_action_pressed("ui_up") and status):
 		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 		velocity.x = move_toward(velocity.x,60,acc)
-	elif(Input.is_action_pressed("ui_down")):
+	elif(Input.is_action_pressed("ui_down") and status):
 		velocity.x = move_toward(velocity.x,0,acc *2)
 		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 	else:
@@ -26,8 +26,15 @@ func _process(delta: float) -> void:
 		$"../engine".pitch_scale = clampf(velocity.x/25,1.0,2.5)
 	
 		
-	var steer: float = Input.get_axis("ui_left", "ui_right")
-	velocity.z = move_toward(velocity.z, steer * side_speed, 25.0 * delta)
+	if(status):
+		var steer: float = Input.get_axis("ui_left", "ui_right")
+		velocity.z = move_toward(velocity.z, steer * side_speed, 25.0 * delta)
 
 	$"../speed".text = "Speed : " + str(snapped(velocity.x, 0.1))
+	
 	move_and_slide()
+
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	$"../broken".visible = true
+	status = false

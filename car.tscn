@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://8lrnjseveoco" path="res://car.gd" id="1_uoj53"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
-size = Vector3(2, 1.4, 4)
+size = Vector3(1.6, 1, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uoj53"]
+size = Vector3(2, 1.3, 4)
 
 [node name="StaticBody3D" type="CharacterBody3D" unique_id=1484563890]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -27,5 +30,13 @@ transform = Transform3D(-0.9983645, -1.01503606e-08, -0.05716934, -0.014491552, 
 light_energy = 5.911
 shadow_enabled = true
 spot_range = 16.68193
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1643681348]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=578800716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6539149, 0.89461935)
+shape = SubResource("BoxShape3D_uoj53")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 
 [editable path="Sketchfab_Scene"]
