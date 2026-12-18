@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="3d runner"
+config/name="Dr. Car"
 run/main_scene="uid://cw1fcjsrey84j"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"

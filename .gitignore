@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+index.html
+index.pck
+index.wasm
+index.js
+export
