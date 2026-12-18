@@ -46,3 +46,8 @@ func _process(delta: float) -> void:
 		lastSpawn = instatiateScene.position.x
 		add_child(instatiateScene)
 		obstacles.append(instatiateScene)
+
+
+func _on_retry_pressed() -> void:
+	get_tree().reload_current_scene()
+	

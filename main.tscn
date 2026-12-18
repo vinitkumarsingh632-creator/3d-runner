@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ygx63skodce1" path="res://car.tscn" id="2_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://dmqwxdhi78nwg" path="res://freesound_community-engine-61234.mp3" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cgitdx61jo1j0" path="res://broken.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://xqk7esnhws8y" path="res://retry.png" id="6_7mycd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_twbfo"]
 
@@ -63,3 +64,16 @@ offset_right = 1157.0
 offset_bottom = 650.0
 mouse_filter = 2
 texture = ExtResource("5_lquwl")
+
+[node name="retry" type="TextureButton" parent="." unique_id=1393305499]
+visible = false
+offset_left = 1.0
+offset_top = 58.0
+offset_right = 340.0
+offset_bottom = 416.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_7mycd")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]

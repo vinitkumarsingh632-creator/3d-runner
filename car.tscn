@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://d3rba7g3na1c5" path="res://car/cool_car_for_golden-models.glb" id="1_7822p"]
 [ext_resource type="Script" uid="uid://8lrnjseveoco" path="res://car.gd" id="1_uoj53"]
+[ext_resource type="AudioStream" uid="uid://dk2s2id2tyvd0" path="res://accident.mp3" id="3_k61xc"]
+[ext_resource type="AudioStream" uid="uid://ds28xvta5frqe" path="res://siren.mp3" id="4_06lh1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04fkm"]
 size = Vector3(1.6, 1, 3.6)
@@ -25,7 +27,7 @@ transform = Transform3D(-0.997809, 0.01799814, -0.06366512, 0, 0.96228635, 0.272
 cull_mask = 1048559
 current = true
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1700646537]
+[node name="light" type="SpotLight3D" parent="." unique_id=1700646537]
 transform = Transform3D(-0.9983645, -1.01503606e-08, -0.05716934, -0.014491552, 0.96733946, 0.25306994, 0.05530215, 0.25348452, -0.96575737, 1.640698e-07, 3.8189802, -3.7534795)
 light_energy = 5.911
 shadow_enabled = true
@@ -37,6 +39,17 @@ spot_range = 16.68193
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6539149, 0.89461935)
 shape = SubResource("BoxShape3D_uoj53")
 
+[node name="accident" type="AudioStreamPlayer" parent="." unique_id=471567451]
+stream = ExtResource("3_k61xc")
+
+[node name="siren" type="AudioStreamPlayer" parent="." unique_id=69689004]
+stream = ExtResource("4_06lh1")
+parameters/looping = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1674355482]
+wait_time = 0.5
+
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="Sketchfab_Scene"]

@@ -38,3 +38,19 @@ func _process(delta: float) -> void:
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	$"../broken".visible = true
 	status = false
+	$accident.play()
+	$siren.play()
+	$"../engine".stop()
+	$light.light_color =Color.RED
+	$Timer.start()
+	$"../retry".visible = true
+
+
+
+
+
+func _on_timer_timeout() -> void:
+	if($light.light_color == Color.RED):
+		$light.light_color = Color.BLUE
+	elif($light.light_color == Color.BLUE):
+		$light.light_color = Color.RED
