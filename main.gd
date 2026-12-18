@@ -9,6 +9,7 @@ var lastSpawn ;
 var status = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$engine.play()
 	pass # Replace with function body.
 
 	
@@ -50,4 +51,8 @@ func _process(delta: float) -> void:
 
 func _on_retry_pressed() -> void:
 	get_tree().reload_current_scene()
+	
+
+
+
 	

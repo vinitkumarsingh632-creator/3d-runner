@@ -54,3 +54,8 @@ func _on_timer_timeout() -> void:
 		$light.light_color = Color.BLUE
 	elif($light.light_color == Color.BLUE):
 		$light.light_color = Color.RED
+
+
+func _on_engine_finished() -> void:
+	if(status):
+		$"../engine".play()

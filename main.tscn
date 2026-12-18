@@ -55,8 +55,7 @@ environment = SubResource("Environment_3veuu")
 
 [node name="engine" type="AudioStreamPlayer" parent="." unique_id=1978959332]
 stream = ExtResource("4_1bvp3")
-autoplay = true
-parameters/looping = true
+parameters/looping = false
 
 [node name="broken" type="TextureRect" parent="." unique_id=2040523030]
 visible = false
@@ -76,4 +75,5 @@ texture_normal = ExtResource("6_7mycd")
 ignore_texture_size = true
 stretch_mode = 0
 
+[connection signal="finished" from="engine" to="car" method="_on_engine_finished"]
 [connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
