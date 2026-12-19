@@ -44,12 +44,13 @@ stream = ExtResource("3_k61xc")
 
 [node name="siren" type="AudioStreamPlayer" parent="." unique_id=69689004]
 stream = ExtResource("4_06lh1")
-parameters/looping = true
+parameters/looping = false
 
 [node name="Timer" type="Timer" parent="." unique_id=1674355482]
 wait_time = 0.5
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="finished" from="siren" to="." method="_on_siren_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="Sketchfab_Scene"]

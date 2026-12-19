@@ -59,3 +59,7 @@ func _on_timer_timeout() -> void:
 func _on_engine_finished() -> void:
 	if(status):
 		$"../engine".play()
+
+
+func _on_siren_finished() -> void:
+	$siren.play()
